@@ -2,7 +2,7 @@ package main
 
 import (
 	"context"
-	"fmt"
+	// "fmt"
 	"log"
 	"log/slog"
 	"net/http"
@@ -12,25 +12,25 @@ import (
 	"time"
 
 	"github.com/dhruvbansalll/students-api/internal/config"
+	"github.com/dhruvbansalll/students-api/internal/http/handlers/student"
 )
 
 func main() {
-	fmt.Println("Hi welcome to students API")
 	//initialise config
 	cfg := config.MustLoad()
 	//setup database
+
 	//setup router
 	router := http.NewServeMux()
-	router.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Write([]byte("Hi wekcome to students API"))
-	})
+
+	router.HandleFunc("POST /api/students", student.New())
 	//setup server
 	server := http.Server{
 		Addr:    cfg.Address,
 		Handler: router,
 	}
 
-	slog.Info("server started successfully",slog.String("address:",cfg.Address))
+	slog.Info("server started successfully", slog.String("address:", cfg.Address))
 
 	done := make(chan os.Signal, 1)
 
@@ -39,7 +39,7 @@ func main() {
 	go func() {
 		err := server.ListenAndServe()
 		if err != nil {
-			log.Fatal("Failed to start the server.")
+			log.Fatal("Failed to shut the server.")
 		}
 	}()
 
