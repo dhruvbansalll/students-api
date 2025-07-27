@@ -10,7 +10,6 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
-
 	"github.com/dhruvbansalll/students-api/internal/config"
 	"github.com/dhruvbansalll/students-api/internal/http/handlers/student"
 )
@@ -22,7 +21,6 @@ func main() {
 
 	//setup router
 	router := http.NewServeMux()
-
 	router.HandleFunc("POST /api/students", student.New())
 	//setup server
 	server := http.Server{
